@@ -1,6 +1,12 @@
 {
   "title": "天文小部件",
   "widgets": {
+    "empty": {
+      "mapUnavailable": {
+        "title": "地图不可用",
+        "description": "无法加载地图，请稍后重试。"
+      }
+    },
     "iss": {
       "title": "ISS 追踪器",
       "description": "实时追踪国际空间站的位置。",

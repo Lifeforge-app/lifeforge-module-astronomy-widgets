@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import {
   Box,
   Button,
+  EmptyStateScreen,
   ModalHeader,
   Stack,
   Text,
@@ -13,6 +14,8 @@ import {
   colorWithOpacity
 } from '@lifeforge/ui'
 
+import { MapErrorBoundary } from '@/components/MapErrorBoundary'
+import { MapReady } from '@/components/MapReady'
 import { forgeAPI } from '@/manifest'
 
 import type { EPICImage } from '../index'
@@ -63,50 +66,69 @@ export default function SelectCoordinateModal({
         {googleMapAPIKey =>
           googleMapAPIKey ? (
             <>
-              <Box flex="1" height="100%" overflow="hidden" r="md" width="100%">
-                <APIProvider apiKey={googleMapAPIKey}>
-                  <Map
-                    colorScheme="DARK"
-                    defaultCenter={defaultCenter}
-                    defaultZoom={1}
-                    mapId="EPICCoordinateSelector"
-                    style={{
-                      width: '100%',
-                      height: '40vh',
-                      flex: '1'
-                    }}
-                  >
-                    {images.map(img => (
-                      <AdvancedMarker
-                        key={img.identifier}
-                        position={{
-                          lat: img.centroid_coordinates.lat,
-                          lng: img.centroid_coordinates.lon
-                        }}
-                        onClick={() => setPreviewId(img.identifier)}
-                      >
-                        <Box
-                          bg={
-                            img.identifier === previewId
-                              ? 'primary'
-                              : colorWithOpacity('bg-500', '50%')
-                          }
-                          r="full"
-                          style={{
-                            width: '12px',
-                            height: '12px',
-                            border:
-                              img.identifier === previewId
-                                ? '2px solid white'
-                                : '1px solid white',
-                            cursor: 'pointer'
-                          }}
-                        />
-                      </AdvancedMarker>
-                    ))}
-                  </Map>
-                </APIProvider>
-              </Box>
+              <MapErrorBoundary
+                fallback={
+                  <Box flex="1" height="100%" width="100%">
+                    <EmptyStateScreen
+                      icon="tabler:map-off"
+                      message={{ id: 'mapUnavailable', tKey: 'widgets' }}
+                    />
+                  </Box>
+                }
+              >
+                <Box
+                  flex="1"
+                  height="100%"
+                  overflow="hidden"
+                  r="md"
+                  width="100%"
+                >
+                  <APIProvider apiKey={googleMapAPIKey}>
+                    <Map
+                      colorScheme="DARK"
+                      defaultCenter={defaultCenter}
+                      defaultZoom={1}
+                      mapId="EPICCoordinateSelector"
+                      style={{
+                        width: '100%',
+                        height: '40vh',
+                        flex: '1'
+                      }}
+                    >
+                      <MapReady>
+                        {images.map(img => (
+                          <AdvancedMarker
+                            key={img.identifier}
+                            position={{
+                              lat: img.centroid_coordinates.lat,
+                              lng: img.centroid_coordinates.lon
+                            }}
+                            onClick={() => setPreviewId(img.identifier)}
+                          >
+                            <Box
+                              bg={
+                                img.identifier === previewId
+                                  ? 'primary'
+                                  : colorWithOpacity('bg-500', '50%')
+                              }
+                              r="full"
+                              style={{
+                                width: '12px',
+                                height: '12px',
+                                border:
+                                  img.identifier === previewId
+                                    ? '2px solid white'
+                                    : '1px solid white',
+                                cursor: 'pointer'
+                              }}
+                            />
+                          </AdvancedMarker>
+                        ))}
+                      </MapReady>
+                    </Map>
+                  </APIProvider>
+                </Box>
+              </MapErrorBoundary>
               <Text align="center" color="muted">
                 {selected.centroid_coordinates.lat.toFixed(2)}°
                 {selected.centroid_coordinates.lat >= 0 ? 'N' : 'S'},{' '}

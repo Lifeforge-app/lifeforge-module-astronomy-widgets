@@ -1,6 +1,12 @@
 {
   "title": "Astronomy Widgets",
   "widgets": {
+    "empty": {
+      "mapUnavailable": {
+        "title": "Map Unavailable",
+        "description": "The map could not be loaded. Please try again later."
+      }
+    },
     "iss": {
       "title": "ISS Tracker",
       "description": "Track the International Space Station in real-time.",

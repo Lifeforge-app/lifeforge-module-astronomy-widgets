@@ -1,6 +1,12 @@
 {
   "title": "天文小工具",
   "widgets": {
+    "empty": {
+      "mapUnavailable": {
+        "title": "地圖無法使用",
+        "description": "無法載入地圖，請稍後再試。"
+      }
+    },
     "iss": {
       "title": "ISS 追蹤器",
       "description": "即時追蹤國際太空站的位置。",

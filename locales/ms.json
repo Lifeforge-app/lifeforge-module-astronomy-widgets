@@ -1,6 +1,12 @@
 {
   "title": "Widget Astronomi",
   "widgets": {
+    "empty": {
+      "mapUnavailable": {
+        "title": "Peta Tidak Tersedia",
+        "description": "Peta tidak dapat dimuatkan. Sila cuba lagi nanti."
+      }
+    },
     "iss": {
       "title": "Penjejak ISS",
       "description": "Jejaki Stesen Angkasa Antarabangsa dalam masa nyata.",
