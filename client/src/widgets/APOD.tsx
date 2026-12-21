@@ -80,18 +80,19 @@ function APOD() {
                 >
                   {!imageLoaded && <LoadingScreen loaderSize="1rem" />}
                   <ZoomableImage
-                    alt={data.alt ?? ''}
-                    fit="cover"
                     height="100%"
-                    src={data.hdurl}
                     style={{
                       display: imageLoaded ? 'block' : 'none',
                       pointerEvents: 'auto'
                     }}
                     width="100%"
-                    zoomMargin={40}
                     zoomSrc={data.hdurl}
-                    onLoad={() => setImageLoaded(true)}
+                    imageProps={{
+                      alt: data.alt ?? '',
+                      fit: 'cover',
+                      src: data.hdurl,
+                      onLoad: () => setImageLoaded(true)
+                    }}
                   />
                 </Box>
               ) : (
