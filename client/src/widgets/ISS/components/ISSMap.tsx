@@ -68,7 +68,7 @@ function ISSMap({
                       >
                         <Image
                           alt="ISS"
-                          fallback={null}
+                          fallbackIcon={null}
                           height="3em"
                           src="https://upload.wikimedia.org/wikipedia/commons/f/f2/ISS_spacecraft_model_1.png"
                           width="3em"
