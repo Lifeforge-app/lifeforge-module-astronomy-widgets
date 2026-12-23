@@ -46,7 +46,6 @@ export const get = forge
   .query({
     description: 'Get ISS current status and orbit path from NASA TLE',
     noAuth: true,
-    encrypted: false,
     output: {
       OK: ResultSchema
     }

@@ -26,7 +26,6 @@ export const get = forge
   .query({
     description: 'Get latest EPIC natural color Earth images',
     noAuth: true,
-    encrypted: false,
     output: {
       OK: z.array(EPICResultSchema)
     }

@@ -27,7 +27,6 @@ export const get = forge
   .query({
     description: 'Get NASA Astronomy Picture of the Day',
     noAuth: true,
-    encrypted: false,
     output: {
       OK: APODDataSchema
     }
